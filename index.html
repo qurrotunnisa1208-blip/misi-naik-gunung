@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142b32">
+  <meta name="description" content="Arabventure — petualangan belajar Bahasa Arab melalui empat maharah.">
+  <title>Arabventure — Jelajahi Dunia Bahasa Arab</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Arabventure beranda"><span class="brand-mark">ع</span><span>ARABVENTURE<small>LEARN • EXPLORE • LEVEL UP</small></span></a>
+    <div class="top-actions">
+      <span class="player-chip"><span>⭐</span><b id="headerXp">0 XP</b></span>
+      <button class="sound-toggle" id="soundToggle" type="button" aria-label="Aktifkan atau matikan suara">🔊 <span>Suara</span></button>
+    </div>
+  </header>
+
+<div class="modal-backdrop" id="identityModal"><form class="identity-modal" id="identityForm"><div class="eyebrow">IDENTITAS PETUALANG</div><h2>Siapa yang akan mendaki?</h2><p>Isi identitas agar hasil belajar tersimpan pada riwayat peserta.</p><label for="identityName">Nama lengkap <b>*</b></label><input id="identityName" required maxlength="60" placeholder="Nama lengkap peserta"><label for="identityClass">Kelas <small>(opsional)</small></label><input id="identityClass" maxlength="30" placeholder="Contoh: VII-A"><label for="identityUsername">Username <b>*</b></label><input id="identityUsername" required maxlength="24" placeholder="Contoh: ahmad07"><div class="modal-actions"><button type="button" class="secondary-btn" id="cancelIdentity">Batal</button><button type="submit" class="primary-btn">Mulai mendaki →</button></div><small class="privacy-note">Data tersimpan secara lokal di browser ini.</small></form></div>
+  <main>
+    <section id="homeScreen" class="screen active">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> PETUALANGAN BAHASA ARAB DIMULAI</div>
+          <h1>Taklukkan<br><em>Gunung Bahasa</em></h1>
+          <p class="hero-lead">Jelajahi lima pos pendakian, asah empat maharah, kumpulkan bintang, dan raih sertifikat petualang Bahasa Arab!</p>
+          <div class="hero-stats">
+            <div><strong>5</strong><span>Pos pendakian</span></div>
+            <div><strong>50</strong><span>Tantangan</span></div>
+            <div><strong>4</strong><span>Maharah</span></div>
+          </div>
+          <button class="primary-btn" id="startBtn">Mulai Petualangan <span>↗</span></button>
+          <button class="text-btn" id="continueBtn">Lanjutkan perjalanan tersimpan →</button><div class="home-tools"><button class="mini-link" id="historyHomeBtn">▤ Riwayat</button><button class="mini-link" id="leaderboardHomeBtn">🏆 Hall of Fame</button><button class="mini-link" id="adminHomeBtn">⚙ Dashboard Guru</button></div>
+        </div>
+        <div class="mountain-art" aria-label="Ilustrasi gunung petualangan">
+          <div class="sun"></div><div class="cloud cloud-a"></div><div class="cloud cloud-b"></div>
+          <div class="mountain mountain-back"></div><div class="mountain mountain-mid"></div><div class="mountain mountain-front"></div>
+          <div class="snowcap"></div><div class="flag">عَرَبِيَّة</div>
+          <div class="trail trail-one"></div><div class="trail trail-two"></div>
+          <div class="camp"><span>⛺</span><small>BASE CAMP</small></div>
+          <div class="art-label label-top">مَرْحَبًا</div><div class="art-label label-bottom">LET'S CLIMB!</div>
+        </div>
+      </div>
+      <div class="feature-strip">
+        <div><span>🎧</span><b>Dengarkan</b><small>Latihan istima' dengan audio</small></div>
+        <div><span>💬</span><b>Berbicara</b><small>Latihan ungkapan sederhana</small></div>
+        <div><span>📖</span><b>Membaca</b><small>Pahami kosakata dan teks</small></div>
+        <div><span>✍️</span><b>Menulis</b><small>Susun kalimat Bahasa Arab</small></div>
+      </div>
+    </section>
+
+    <section id="mapScreen" class="screen">
+      <div class="section-heading">
+        <div><div class="eyebrow">PETA PETUALANGAN</div><h2>Pilih jalur pendakian</h2><p>Lima pos, lima tantangan baru. Selesaikan pos secara berurutan untuk mencapai puncak.</p></div>
+        <div class="progress-card"><span>PROGRES PENDAKIAN</span><strong id="progressText">0 / 5 pos</strong><div class="progress-track"><i id="progressBar"></i></div></div>
+      </div>
+      <div class="map-layout">
+        <div class="map-visual">
+          <div class="map-sky"></div><div class="map-hill hill-a"></div><div class="map-hill hill-b"></div>
+          <svg class="map-path" viewBox="0 0 700 420" preserveAspectRatio="none" aria-hidden="true"><path d="M85 350 C150 320 110 255 235 260 S330 190 390 205 S470 105 545 125 S600 55 635 42" /></svg>
+          <div id="mapNodes" class="map-nodes"></div>
+          <div class="map-caption">⛰️ JALUR MENUJU PUNCAK</div>
+        </div>
+        <aside class="map-side">
+          <div class="side-kicker">PETUNJUK PENDAKIAN</div><h3 id="selectedTitle">Pos 1 · Gerbang Salam</h3>
+          <p id="selectedDescription">Mulai perjalanan dengan salam dan perkenalan.</p>
+          <div class="side-meta"><span>🎯 10 tantangan</span><span>⭐ 100 XP</span></div>
+          <div class="maharah-list"><span>🎧 Istima'</span><span>🗣️ Kalam</span><span>📖 Qira'ah</span><span>✍️ Kitabah</span></div>
+          <button class="primary-btn full" id="enterPostBtn">Masuk ke pos <span>→</span></button>
+          <button class="text-btn" id="resetBtn">Atur ulang progres</button>
+        </aside>
+      </div>
+    </section>
+
+    <section id="lessonScreen" class="screen">
+      <div class="lesson-top">
+        <button class="back-btn" id="backToMap">← Peta</button>
+        <div class="lesson-location"><span id="lessonPostName">POS 1</span><b id="lessonQuestionCount">TANTANGAN 1 / 10</b></div>
+        <div class="xp-pill">⭐ <b id="lessonXp">0</b> XP</div>
+      </div>
+      <div class="lesson-progress"><i id="lessonProgressBar"></i></div>
+      <div class="lesson-grid">
+        <div class="lesson-main">
+          <div class="question-meta"><span id="maharahBadge">🎧 ISTIMA'</span><span id="questionNumber">01 / 10</span></div>
+          <h2 id="questionTitle">Dengarkan dan pilih jawaban yang tepat.</h2>
+          <div id="questionContent" class="question-content"></div>
+          <div id="answerOptions" class="answer-options"></div>
+          <div id="feedback" class="feedback" aria-live="polite"></div>
+          <div class="lesson-controls"><button id="checkAnswerBtn" class="primary-btn" disabled>Periksa jawaban <span>✓</span></button><button id="nextQuestionBtn" class="primary-btn hidden">Lanjut <span>→</span></button></div>
+        </div>
+        <aside class="lesson-aside">
+          <div class="guide-avatar">🧭</div><h3>Teman Pendakian</h3><p>Kerjakan satu tantangan dengan teliti. Kamu bisa mendengarkan pelafalan Bahasa Arab kapan saja.</p>
+          <div class="tip-box"><b>💡 Tips</b><span id="lessonTip">Baca pilihan jawaban sebelum menentukan pilihan.</span></div>
+          <div class="mini-score"><span>JAWABAN BENAR</span><strong id="correctCount">0</strong><small>dari 10 tantangan</small></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="screen">
+      <div class="result-card">
+        <div class="result-icon" id="resultIcon">🏕️</div><div class="eyebrow">POS SELESAI</div>
+        <h2 id="resultTitle">Pendakian berhasil!</h2><p id="resultMessage">Kamu telah menyelesaikan tantangan pada pos ini.</p>
+        <div class="result-stats"><div><strong id="resultCorrect">0/10</strong><span>Jawaban benar</span></div><div><strong id="resultEarned">0 XP</strong><span>XP diperoleh</span></div><div><strong id="resultPercent">0%</strong><span>Akurasi</span></div></div><div id="finalEvaluationDetails"></div>
+        <div class="result-actions"><button class="primary-btn" id="nextPostBtn">Lanjut ke pos berikutnya <span>→</span></button><button class="secondary-btn" id="resultMapBtn">Kembali ke peta</button><button class="secondary-btn" id="reviewResultBtn">Review My Answers</button><button class="secondary-btn" id="leaderboardResultBtn">Hall of Fame</button><button class="secondary-btn" id="historyResultBtn">Lihat Riwayat</button></div>
+      </div>
+    </section>
+
+    <section id="certificateScreen" class="screen">
+      <div class="certificate-wrap">
+        <div class="certificate" id="certificate">
+          <div class="cert-top">ARABVENTURE • ACADEMY OF ADVENTURE</div><div class="cert-emblem">ع</div>
+          <div class="cert-small">SERTIFIKAT PENCAPAIAN</div><h2>SERTIFIKAT<br><em>PETUALANG BAHASA ARAB</em></h2>
+          <p>Diberikan kepada</p><div class="cert-name" id="certNamePreview">Nama Petualang</div>
+          <p>Atas keberhasilan menyelesaikan lima pos pendakian dan menunjukkan semangat belajar dalam empat maharah Bahasa Arab.</p>
+          <div class="cert-bottom"><span>ARABVENTURE<br><small>LEARN • EXPLORE • LEVEL UP</small></span><span id="certDate"></span></div>
+        </div>
+        <div class="cert-controls"><div class="eyebrow">PUNCAK TELAH DITAKLUKKAN!</div><h2>Namamu layak tercatat.</h2><label for="playerName">Nama pada sertifikat</label><input id="playerName" maxlength="45" placeholder="Masukkan nama lengkap"><button class="primary-btn full" id="downloadCertBtn">Cetak / Simpan sertifikat <span>↗</span></button><button class="secondary-btn full" id="certMapBtn">Kembali ke peta</button></div>
+      </div>
+    </section>
+<section id="reviewScreen" class="screen"><div class="section-heading"><div><div class="eyebrow">LEARN FROM EVERY ANSWER</div><h2>REVIEW MY ANSWERS</h2><p>Periksa jawaban, kunci, dan pembahasan.</p></div><button class="back-btn" id="reviewBackBtn">← Kembali</button></div><div id="reviewSummary" class="review-summary"></div><div id="reviewList" class="review-list"></div></section><section id="leaderboardScreen" class="screen"><div class="section-heading"><div><div class="eyebrow">ARABVENTURE CHAMPIONS</div><h2>HALL OF FAME</h2><p>Peringkat peserta pada browser ini.</p></div><button class="back-btn" id="leaderboardBackBtn">← Kembali</button></div><div class="leader-tools"><input id="leaderSearch" placeholder="Cari nama peserta..."><input id="leaderClass" placeholder="Filter kelas..."></div><div id="leaderboardList" class="leaderboard-list"></div></section><section id="historyScreen" class="screen"><div class="section-heading"><div><div class="eyebrow">YOUR LEARNING JOURNEY</div><h2>RIWAYAT PENGERJAAN</h2></div><button class="back-btn" id="historyBackBtn">← Kembali</button></div><div id="historyList" class="history-list"></div></section><section id="adminScreen" class="screen"><div class="section-heading"><div><div class="eyebrow">TEACHER CONTROL CENTER</div><h2>DASHBOARD GURU</h2><p>Ringkasan data lokal seluruh peserta.</p></div><button class="back-btn" id="adminBackBtn">← Kembali</button></div><div id="adminContent"></div></section>
+  </main>
+  <footer><span>© 2026 ARABVENTURE</span><span>Petualangan kecil, kemampuan besar.</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
